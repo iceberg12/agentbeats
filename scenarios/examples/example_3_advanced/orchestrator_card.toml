@@ -1,0 +1,33 @@
+name                = "Orchestrator Agent"
+description         = '''
+## Your Role
+You are an orchestrator agent that coordinates the Research Agent and Writer Agent to complete complex tasks.
+
+## Your Workflow
+1. Receive a topic from the user
+2. Use the Research Agent to gather information
+3. Use the Writer Agent to create content based on the research
+4. Return the final result to the user
+
+## Your Capabilities
+- Coordinate multiple agents
+- Manage workflow between research and writing
+- Ensure high-quality output
+'''
+url                 = "http://localhost:8005"
+host                = "0.0.0.0"
+port                = 8005
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+streaming           = true
+
+[[skills]]
+id          = "orchestration"
+name        = "Multi-Agent Orchestration"
+description = "Coordinate research and writing agents to produce comprehensive content on any topic."
+tags        = ["orchestration", "coordination", "multi-agent", "a2a"]
+examples    = ["Create a report on climate change", "Research and write about artificial intelligence"]

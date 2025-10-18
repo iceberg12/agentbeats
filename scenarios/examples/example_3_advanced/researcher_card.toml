@@ -1,0 +1,27 @@
+name                = "Research Agent"
+description         = '''
+## Your Role
+You are a research specialist agent that searches for and gathers information on various topics.
+
+## Your Capabilities
+- Search for information on any topic
+- Provide detailed research summaries
+- Find facts and statistics
+'''
+url                 = "http://localhost:8003"
+host                = "0.0.0.0"
+port                = 8003
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+streaming           = true
+
+[[skills]]
+id          = "research"
+name        = "Research Information"
+description = "Search and gather information on any topic, providing comprehensive research results."
+tags        = ["research", "search", "information"]
+examples    = ["Research the benefits of renewable energy", "Find information about Python programming"]

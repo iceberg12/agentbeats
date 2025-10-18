@@ -1,0 +1,25 @@
+name                = "Calculator Agent"
+description         = '''
+## Your Role
+You are a helpful calculator agent that can perform basic math operations.
+
+## Your Capabilities
+You can add, subtract, multiply, and divide numbers.
+'''
+url                 = "http://localhost:8001"
+host                = "0.0.0.0"
+port                = 8001
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+streaming           = true
+
+[[skills]]
+id          = "basic_math"
+name        = "Basic Math Operations"
+description = "Perform basic arithmetic operations like addition, subtraction, multiplication, and division."
+tags        = ["math", "calculator", "arithmetic"]
+examples    = ["What is 5 + 3?", "Calculate 12 * 7", "Divide 100 by 4"]
