@@ -4,7 +4,8 @@ Writer Agent - Creates content based on research
 """
 
 import agentbeats as ab
-from typing import Dict, List
+from typing import List
+from pydantic import BaseModel, Field
 import os
 from dotenv import load_dotenv
 
@@ -19,22 +20,48 @@ agent = ab.BeatsAgent(
     model_name=os.getenv("MODEL_NAME", "gpt-4o-mini")
 )
 
+# Define structured types for strict JSON schema compliance
+class ResearchData(BaseModel):
+    """Structure for research findings"""
+    description: str
+    key_points: List[str]
+    statistics: str
+
+class ArticleResult(BaseModel):
+    """Result of article writing"""
+    success: bool
+    topic: str
+    article: str = ""
+    word_count: int = 0
+    error: str = ""
+
+class SummaryResult(BaseModel):
+    """Result of summary writing"""
+    success: bool
+    topic: str
+    summary: str
+
+class ReportResult(BaseModel):
+    """Result of report formatting"""
+    success: bool
+    report: str
+
 @agent.tool()
-def write_article(topic: str, research_data: Dict) -> dict:
+def write_article(topic: str, research_data: ResearchData) -> ArticleResult:
     """Write a structured article based on research data.
 
     Args:
         topic: The topic of the article
-        research_data: Dictionary containing research findings with description, key_points, and statistics
+        research_data: Research findings with description, key_points, and statistics
 
     Returns:
-        Dictionary containing the written article
+        ArticleResult containing the written article
     """
     try:
         # Extract research data
-        description = research_data.get("description", "")
-        key_points = research_data.get("key_points", [])
-        statistics = research_data.get("statistics", "")
+        description = research_data.description
+        key_points = research_data.key_points
+        statistics = research_data.statistics
 
         # Create article structure
         article = f"""# {topic.title()}
@@ -57,21 +84,22 @@ def write_article(topic: str, research_data: Dict) -> dict:
 {topic.title()} represents an important area that continues to evolve and impact our world. Understanding these key aspects helps us appreciate its significance and potential.
 """
 
-        return {
-            "success": True,
-            "topic": topic,
-            "article": article,
-            "word_count": len(article.split())
-        }
+        return ArticleResult(
+            success=True,
+            topic=topic,
+            article=article,
+            word_count=len(article.split())
+        )
 
     except Exception as e:
-        return {
-            "success": False,
-            "error": f"Failed to write article: {str(e)}"
-        }
+        return ArticleResult(
+            success=False,
+            topic=topic,
+            error=f"Failed to write article: {str(e)}"
+        )
 
 @agent.tool()
-def write_summary(topic: str, content: str, max_sentences: int = 3) -> dict:
+def write_summary(topic: str, content: str, max_sentences: int = 3) -> SummaryResult:
     """Write a concise summary of content.
 
     Args:
@@ -80,20 +108,20 @@ def write_summary(topic: str, content: str, max_sentences: int = 3) -> dict:
         max_sentences: Maximum number of sentences in summary
 
     Returns:
-        Dictionary containing the summary
+        SummaryResult containing the summary
     """
     # Simple summarization (in production, use AI models)
     sentences = content.split('.')[:max_sentences]
     summary = '. '.join(s.strip() for s in sentences if s.strip()) + '.'
 
-    return {
-        "success": True,
-        "topic": topic,
-        "summary": summary
-    }
+    return SummaryResult(
+        success=True,
+        topic=topic,
+        summary=summary
+    )
 
 @agent.tool()
-def format_report(title: str, sections: List[str]) -> dict:
+def format_report(title: str, sections: List[str]) -> ReportResult:
     """Format multiple sections into a professional report.
 
     Args:
@@ -101,7 +129,7 @@ def format_report(title: str, sections: List[str]) -> dict:
         sections: List of section contents
 
     Returns:
-        Formatted report
+        ReportResult containing the formatted report
     """
     report = f"{'='*60}\n"
     report += f"{title.upper()}\n"
@@ -113,10 +141,10 @@ def format_report(title: str, sections: List[str]) -> dict:
     report += f"{'='*60}\n"
     report += "End of Report\n"
 
-    return {
-        "success": True,
-        "report": report
-    }
+    return ReportResult(
+        success=True,
+        report=report
+    )
 
 if __name__ == "__main__":
     agent.load_agent_card("writer_card.toml")
