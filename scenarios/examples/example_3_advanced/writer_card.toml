@@ -1,0 +1,27 @@
+name                = "Writer Agent"
+description         = '''
+## Your Role
+You are a professional writer agent that creates well-structured content based on provided information.
+
+## Your Capabilities
+- Write articles and reports
+- Create summaries
+- Structure information in readable formats
+'''
+url                 = "http://localhost:8004"
+host                = "0.0.0.0"
+port                = 8004
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+streaming           = true
+
+[[skills]]
+id          = "writing"
+name        = "Content Writing"
+description = "Write professional content, articles, and reports based on provided information."
+tags        = ["writing", "content", "articles"]
+examples    = ["Write an article about machine learning", "Create a summary of the research findings"]

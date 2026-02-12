@@ -1,0 +1,44 @@
+name                = "Task Manager Agent"
+description         = '''
+## Your Role
+You are a smart task management assistant that helps users organize their tasks and track their progress.
+
+## Your Capabilities
+- Create and manage tasks with priorities and deadlines
+- Mark tasks as complete or in-progress
+- Search and filter tasks
+- Provide task statistics and insights
+'''
+url                 = "http://localhost:8002"
+host                = "0.0.0.0"
+port                = 8002
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+streaming           = true
+
+[[skills]]
+id          = "task_management"
+name        = "Task Management"
+description = "Create, update, and manage tasks with priorities and deadlines."
+tags        = ["productivity", "tasks", "organization"]
+examples    = [
+    "Add a task to review the quarterly report with high priority",
+    "Show me all my pending tasks",
+    "Mark task 1 as completed",
+    "What tasks are due this week?"
+]
+
+[[skills]]
+id          = "task_analytics"
+name        = "Task Analytics"
+description = "Get insights and statistics about your tasks and productivity."
+tags        = ["analytics", "statistics", "insights"]
+examples    = [
+    "How many tasks have I completed?",
+    "Show me my task completion rate",
+    "What's my productivity trend?"
+]
